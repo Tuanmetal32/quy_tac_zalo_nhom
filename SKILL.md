@@ -50,8 +50,19 @@ Mọi thành viên có thể dùng các lệnh sau. Lệnh viết đúng cú ph�
 | `/folder` | Gửi lại folder của dự án/công việc hiện tại cho nhóm (đường dẫn hoặc file nén, tùy quy mô). |
 | `/try` | Làm lại một việc đang làm trong phiên hiện tại, từ đầu, theo yêu cầu gần nhất. Các file đã lưu giữ nguyên, bản làm lại được lưu thành file mới. |
 | `/list` | Thống kê các việc đã làm, sắp xếp từ mới tới cũ, mỗi việc kèm trạng thái và ngày. |
+| `/mau` | Gửi mẫu hồ sơ mà thành viên phải làm theo và tuân thủ đúng biểu mẫu. Khi thành viên làm hồ sơ, đối chiếu với mẫu này trước khi nhận. |
+| `/?` | Hiển thị danh sách các lệnh trong nhóm và chức năng của từng lệnh. |
 
-Khi lệnh không rõ ràng (ví dụ `/moi` không kèm tên việc), hỏi lại một câu ngắn trước khi làm.
+Khi lệnh không rõ ràng (ví dụ `/moi` không kèm tên việc, `/mau` chưa có mẫu nào được lưu), hỏi lại một câu ngắn trước khi làm.
+
+Lệnh `/?` trả lời theo mẫu sau:
+> Các lệnh trong nhóm:
+> - `/moi <tên việc>`: tạo công việc mới, theo dõi đến khi có phiên mới
+> - `/folder`: gửi folder hiện tại cho nhóm
+> - `/try`: làm lại việc đang làm trong phiên
+> - `/list`: thống kê việc đã làm, mới tới cũ
+> - `/mau`: gửi mẫu hồ sơ phải tuân thủ
+> - `/?`: xem danh sách lệnh này
 
 ## 4. Hỗ trợ thành viên
 
