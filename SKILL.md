@@ -1,6 +1,6 @@
 ---
 name: quy-tac-zalo-nhom
-description: Quy tắc làm việc trong nhóm Zalo được giao nhiệm vụ. Dùng khi có tin nhắn từ nhóm Zalo (thành viên mới vào, file gửi lên, lệnh /moi, /folder, /try, /list), hoặc khi Claude được kết nối với nhóm Zalo để hỗ trợ mọi người. Quy định chào thành viên mới, nhận và lưu file (theo skill luu-file), xác nhận file đã nhận, và bộ lệnh cơ bản.
+description: Quy tắc làm việc trong nhóm Zalo được giao nhiệm vụ. Dùng khi có tin nhắn từ nhóm Zalo (thành viên mới vào, file gửi lên, lệnh /moi, /folder, /try, /list), hoặc khi Claude được kết nối với nhóm Zalo để hỗ trợ mọi người, hoặc khi người phụ trách bảo làm việc trong một nhóm Zalo (phải nối bot vào nhóm đó). Quy định chào thành viên mới, nhận và lưu file (theo skill luu-file), xác nhận file đã nhận, và bộ lệnh cơ bản.
 ---
 
 # Quy tắc làm việc nhóm Zalo
@@ -79,3 +79,26 @@ Skill này chỉ được cập nhật khi người dùng (người phụ trách
 ## 6. Kết nối Zalo
 
 Quy tắc này đi kèm việc kết nối Claude với Zalo: Claude nhận tin nhắn của nhóm, làm việc theo các mục trên và trả lời vào đúng nhóm được giao. Chỉ trả lời trong nhóm đã được giao nhiệm vụ.
+
+**Quy tắc bắt buộc (người phụ trách, 12/12/2026):** khi người phụ trách bảo "làm việc trong nhóm <tên nhóm>", hiểu là phải **nối bot vào nhóm đó** để bot nhận và trả lời tin nhắn trong nhóm (lệnh `/?`, `/moi`... phải chạy được ngay), không chỉ gửi một tin nhắn lẻ. Tài khoản bot chỉ có mặt trong nhóm thì chưa đủ: nhóm chưa nối thì mọi tin trong nhóm bị bỏ qua.
+
+### Cách nối một nhóm vào bot
+
+Bot dùng chung một phiên Zalo (thư viện `zca-js`) chạy ở dịch vụ `zalo-listen` (`listen.mjs`). Mỗi nhóm là một mô-đun riêng trong thư mục dự án của nhóm:
+
+1. Tìm ID nhóm: đăng nhập bằng credentials của bot, gọi `getAllGroups()` + `getGroupInfo()` và lọc theo tên nhóm (chỉ đọc).
+2. Tạo thư mục dự án `<du_an>/zalo/` gồm `nhom.mjs` (chép khung từ một nhóm đã chạy), `config.json` (`groupId`, `model`, `timeoutMin`) và `config.example.json`. Dữ liệu công việc lưu ở `<du_an>/du_an/NN. Ten khong dau/{01. Goc, 02. Lam viec, 03. Ket qua}` theo skill `luu-file`; mẫu hồ sơ ở `<du_an>/mau/`.
+3. Mô-đun xuất hai hàm: `handleX(api, msg)` trả về `true` khi tin thuộc nhóm của nó, và `startX(api)` (chào thành viên mới qua sự kiện `group_event`, hàng lệnh từ máy `du_an/.lenh/*.json`).
+4. Sao lưu `listen.mjs` (`listen.mjs.bak-<ngày>-<tên>`), thêm `import`, dòng `if (await handleX(api, m)) return;` cạnh các nhóm khác, và `startX(api);` sau các lệnh start khác.
+5. Kiểm tra cú pháp (`node --check`), chạy thử `handleX` với `api` giả (chỉ in, không gửi) để xem `/?` trả đúng, rồi `systemctl --user restart zalo-listen`. Chỉ một tiến trình listen, để không trả lời trùng.
+6. Gửi lệnh `/?` thật trong nhóm để xác nhận bot trả lời.
+
+Trong mô-đun: chỉ xử lý tin của đúng `groupId`, bỏ qua tin của chính bot (`isSelf`), gửi chữ nhỏ `f_13`, gọi Claude (`claude -p`) với thư mục làm việc là thư mục công việc, chỉ cho ghi vào `02. Lam viec` và `03. Ket qua`, cấm ghi `01. Goc`, cấm đọc ngoài thư mục dự án.
+
+### Các nhóm đang nối (ID nhóm để trong `config.json` trên máy, không đưa lên Git)
+
+| Nhóm | Việc | Mô-đun |
+|---|---|---|
+| 268_Du_toan_claude | Dự toán, bóc tách khối lượng | `268_tien_luong_dan_dung/zalo/dutoan.mjs` |
+| 268_QY_KHLCNT_2buoc | Kế hoạch lựa chọn nhà thầu dự án 2 bước | `khlcnt_2buoc/zalo/nhom.mjs` |
+| 268_QY_Nhiemvu | Hồ sơ nhiệm vụ thiết kế dự án đầu tư công (nối 12/12/2026) | `268_nhiem_vu_thiet_ke/zalo/nhom.mjs` |
