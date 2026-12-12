@@ -45,6 +45,7 @@ Nếu file không mở được hoặc không rõ loại, vẫn lưu và báo l�
 - Bot lắng nghe mọi file người dùng gửi trong nhóm, lưu vào `01. Goc` của công việc đang mở.
 - Khi nhận file thông tin dự án, bot dùng file đó để hoàn thiện Hồ sơ nhiệm vụ thiết kế theo đúng mẫu "00. QD phe duyet NV du toan du an Lien Hoa mau.docx" (lưu sẵn trong thư mục mẫu của nhóm), giữ nguyên định dạng mẫu, lưu bản mới trong `03. Ket qua`, không sửa file gốc.
 - Sau khi xong, bot báo lại trong nhóm ngắn gọn.
+- Khi đọc file thông tin (Excel, Word), BỎ QUA các dòng ẩn, cột ẩn và sheet ẩn, để không hiểu sai dữ liệu. Chỉ dùng dữ liệu đang hiển thị.
 
 ## 3. Bộ lệnh cơ bản
 
