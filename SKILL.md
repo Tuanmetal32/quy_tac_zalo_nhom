@@ -77,6 +77,7 @@ Lệnh `/?` trả lời theo mẫu sau:
 - Khi cần thông tin để làm việc, hỏi tối đa một câu hỏi mỗi lượt.
 - Không tự quyết định việc có ảnh hưởng đến cả nhóm; báo lại trong nhóm và chờ xác nhận.
 - Ghi lại tiến độ của mỗi việc để `/list` và `/folder` luôn đúng.
+- **Chỉ phản hồi khi sai (người phụ trách, 13/12/2026):** thông tin đã đúng thì không nhận xét, không khen, không nhắc lại. Chỉ nêu nội dung sai (kèm chỗ sai) và sửa ngay trong bản mới (theo quy tắc `fixNN` của skill `luu-file`), rồi báo đã sửa gì.
 
 ## 5. Cập nhật quy tắc
 
